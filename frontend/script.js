@@ -54,3 +54,4 @@ loadVoices();
 speechSynthesis.onvoiceschanged=loadVoices;
 function speak(t){
 const u=new SpeechSynthesisUtterance(t);
+}
