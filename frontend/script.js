@@ -55,3 +55,10 @@ speechSynthesis.onvoiceschanged=loadVoices;
 function speak(t){
 const u=new SpeechSynthesisUtterance(t);
 }
+// ===== 6. TEXT SEND BUTTON =====
+document.getElementById('send').onclick=()=>{
+const t=input.value.trim(); if(!t)return;
+add('YOU: '+t,'user'); input.value=''; askGemini(t);
+};
+function add(t,w){const d=document.createElement('div');d.className='msg
+'+w;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
