@@ -54,6 +54,10 @@ loadVoices();
 speechSynthesis.onvoiceschanged=loadVoices;
 function speak(t){
 const u=new SpeechSynthesisUtterance(t);
+u.rate=1.05; u.pitch=0.85;
+const v=voices.find(v=>v.lang.startsWith('en'));
+if(v) u.voice=v;
+speechSynthesis.speak(u);
 }
 // ===== 6. TEXT SEND BUTTON =====
 document.getElementById('send').onclick=()=>{
